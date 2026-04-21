@@ -528,12 +528,22 @@ public:
 		return {0, this};
 	}
 
+	inline auto begin() const noexcept -> const iterator
+	{
+		return {0, this};
+	}
+
 	inline auto raw_begin() noexcept -> raw_iterator
 	{
 		return {0, this};
 	}
 
 	inline auto end() noexcept -> iterator
+	{
+		return {(difference_type) size(), this};
+	}
+
+	inline auto end() const noexcept -> const iterator
 	{
 		return {(difference_type) size(), this};
 	}
